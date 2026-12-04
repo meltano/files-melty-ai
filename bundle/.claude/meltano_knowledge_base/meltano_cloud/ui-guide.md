@@ -35,7 +35,7 @@ Not covered yet.
 
 Defines what the pipeline actually runs. Either:
 - **Meltano-defined commands** — pick from predefined actions (equivalent to the `actions` list in the pipeline YAML), or
-- **A custom script** — free-form Bash, where you write out whatever CLI commands the pipeline should run (equivalent to `inline_script` — see [PipelineML → Custom Scripts](dataml-pipelineml.md)).
+- **A custom script** — free-form Bash, where you write out whatever CLI commands the pipeline should run (equivalent to `script` — see [PipelineML → Custom Scripts](dataml-pipelineml.md)).
 
 This tab also holds **Timeout** and **Max Retries** (equivalent to the `timeout` and `max_retries` YAML fields).
 

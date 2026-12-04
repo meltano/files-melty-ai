@@ -35,7 +35,7 @@ triggered_by:
 | `type` | `string` | `INGESTION` or `WORKFLOW` (any case). See [Pipeline types](#pipeline-types). |
 | `data_components` | `string[]` | The meltano.yml data component name. |
 | `actions` | `string[]` | The Meltano tasks that will be run as defined in your meltano.yml or Plugins. |
-| `inline_script` | `string` | Custom Bash script. Overrides `actions` if supplied. |
+| `script` | `string` | Custom Bash script. Overrides `actions` if supplied. |
 | `timeout` | `number` | A timeout value in seconds that prevents pipelines from running for too long. A pipeline running longer than the timeout setting is automatically stopped. |
 | `max_retries` | `number` | The maximum number of retries to attempt for a job ending with `ERROR`. |
 | `properties` | `object` | A map of properties, with Data Component name and setting as the key and the value e.g. `data-component-name.setting=value`, that configures the pipeline environment. |
@@ -48,7 +48,7 @@ Further reading: Pipelines API resource (`/reference/cloud/api/resources/pipelin
 
 Every pipeline is an **ingestion** or a **workflow**, set by `type:`.
 
-- **`INGESTION`** moves data from one source into one warehouse: exactly one extractor, any mappers, and exactly one loader (a data store such as `Warehouse`). Nothing else: no dbt or other transformer, no utility, no `inline_script`, and no plugin commands (`dbt:run`, `x:y`) in `actions`.
+- **`INGESTION`** moves data from one source into one warehouse: exactly one extractor, any mappers, and exactly one loader (a data store such as `Warehouse`). Nothing else: no dbt or other transformer, no utility, no `script`, and no plugin commands (`dbt:run`, `x:y`) in `actions`.
 - **`WORKFLOW`** is everything else: dbt, utilities, scripts, commands, several sources.
 
 dbt never goes in an ingestion. Put it in a workflow that lists the ingestion under `triggered_by`, so it runs after each sync:
@@ -137,7 +137,7 @@ export <NEW_OR_EXISTING_SETTING_NAME>=<NEW_VALUE>
 
 ## Custom Scripts
 
-Custom scripts can be used in pipelines by choosing "Custom Bash Script" from the "Actions" tab when editing your pipeline in Meltano Cloud, or by defining `inline_script` in your pipeline YAML file (see the `inline_script` field above).
+Custom scripts can be used in pipelines by choosing "Custom Bash Script" from the "Actions" tab when editing your pipeline in Meltano Cloud, or by defining `script` in your pipeline YAML file (see the `script` field above).
 
 ### Basics
 
