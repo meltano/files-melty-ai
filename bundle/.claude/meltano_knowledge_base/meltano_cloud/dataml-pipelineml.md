@@ -79,7 +79,8 @@ triggered_by:
 Rules on deploy:
 
 - **Always write `type:`.** A new file without it deploys as a `WORKFLOW`; for an existing pipeline, a missing `type:` keeps the type it already has.
-- The only allowed change is `WORKFLOW` → `INGESTION`, in place (the pipeline keeps its sync state). An ingestion can't become a workflow; create a new pipeline instead.
+- The only allowed change is `WORKFLOW` → `INGESTION`, in place: the pipeline keeps its ID, name and run history. An ingestion can't become a workflow; create a new pipeline instead.
+- The sync state does not follow a conversion. A workflow's state ID ends in its pipeline ID and an ingestion's in its pipeline name (`<env>:<tap>-to-<target>:<suffix>`), so the first run as an ingestion starts from the source's start date. To carry on from the last sync, copy the state before that run, for example from a one-off workflow with this `script`: `meltano state copy <env>:<tap>-to-<target>:<pipeline id> <env>:<tap>-to-<target>:<pipeline name>`.
 - A file that breaks the ingestion rules (e.g. adds dbt), or names a type the pipeline can't take, still deploys, but as a **draft** that can't run until the file is fixed. The pipeline's problems say what to change.
 
 
